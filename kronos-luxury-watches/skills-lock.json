@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "3d-web-experience": {
+      "source": "omer-metin/skills-for-antigravity",
+      "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+      "sourceType": "github",
+      "skillPath": "skills/3d-web-experience/SKILL.md",
+      "computedHash": "f65ee97ab9782c8127c9d18c796895c968fd3417c089c762a51b1fd184fd8ddf"
+    }
+  }
+}

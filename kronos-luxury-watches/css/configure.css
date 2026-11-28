@@ -1,0 +1,326 @@
+/* ==========================================================================
+   KRONOS ATELIER — Bespoke Studio Configurator Page Styles
+   ========================================================================== */
+
+.studio-layout {
+  padding-top: 72px;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  background: var(--black);
+}
+
+/* Sticky Left Stage */
+.studio-stage {
+  position: sticky;
+  top: 72px;
+  height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: radial-gradient(circle at 50% 45%, #161b26 0%, #090a0e 60%, #050608 100%);
+  border-right: 1px solid var(--border-sub);
+  overflow: hidden;
+  transition: background 0.6s var(--ease);
+}
+
+.studio-stage.night-active {
+  background: radial-gradient(circle at 50% 45%, #071019 0%, #030407 70%, #010203 100%);
+}
+
+.stage-header-bar {
+  position: absolute;
+  top: 1.4rem;
+  left: 2rem;
+  right: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 5;
+}
+.stage-ref-badge {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* 3D Flip Container for Front / Caseback */
+.watch-flip-wrapper {
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.watch-flip-inner {
+  transition: transform 0.75s var(--ease);
+  transform-style: preserve-3d;
+}
+.watch-flip-inner.flipping {
+  transform: rotateY(90deg) scale(0.95);
+}
+
+#studio-watch-canvas {
+  max-width: min(540px, 72vh);
+  max-height: min(540px, 72vh);
+  width: auto !important;
+  height: auto !important;
+  filter: drop-shadow(0 30px 65px rgba(0,0,0,0.85));
+  cursor: crosshair;
+}
+
+.studio-3d-wrapper {
+  position: relative;
+  width: 100%;
+  height: min(580px, 72vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-3d-presets {
+  position: absolute;
+  bottom: 4.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  z-index: 5;
+  width: max-content;
+  max-width: 92%;
+}
+
+.preset-3d-btn {
+  background: rgba(12, 14, 18, 0.82);
+  border: 1px solid var(--border-sub);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.38rem 0.72rem;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all var(--fast);
+}
+.preset-3d-btn:hover { color: var(--white); border-color: var(--gold); }
+.preset-3d-btn.active {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(212,175,55,0.12);
+}
+
+/* Bottom Floating Stage Toolbar */
+.stage-toolbar {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  background: rgba(10, 12, 16, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-sub);
+  z-index: 5;
+}
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  padding: 0.5rem 0.9rem;
+  font-family: var(--sans);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--fast);
+}
+.tool-btn:hover { color: var(--white); border-color: var(--border-sub); }
+.tool-btn.active {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(212,175,55,0.10);
+}
+
+/* Right Controls Panel */
+.studio-controls {
+  padding: 2.5rem 3rem 4rem;
+  background: var(--dark);
+  overflow-y: auto;
+}
+.studio-title-block {
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.8rem;
+  border-bottom: 1px solid var(--border-sub);
+}
+.studio-title-block h1 {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  margin-bottom: 0.4rem;
+}
+.studio-title-block p {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.control-block {
+  margin-bottom: 1.85rem;
+}
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 0.85rem;
+}
+.control-selected-name {
+  color: var(--gold);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+/* Option Cards Grid */
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+}
+.option-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.opt-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.22rem;
+  padding: 0.78rem 0.9rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border-sub);
+  color: var(--white);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--fast);
+}
+.opt-btn:hover {
+  border-color: rgba(212,175,55,0.45);
+  background: rgba(255,255,255,0.04);
+}
+.opt-btn.active {
+  border-color: var(--gold);
+  background: rgba(212,175,55,0.10);
+}
+.opt-name {
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+.opt-sub {
+  font-size: 0.64rem;
+  color: var(--muted);
+}
+
+/* Swatches */
+.swatch-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+.swatch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.85rem 0.45rem 0.5rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border-sub);
+  color: var(--muted);
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: all var(--fast);
+}
+.swatch-pill:hover { color: var(--white); border-color: rgba(212,175,55,0.45); }
+.swatch-pill.active {
+  color: var(--white);
+  border-color: var(--gold);
+  background: rgba(212,175,55,0.10);
+}
+.swatch-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Live Chronograph Box */
+.chrono-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.2rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border-sub);
+  margin-bottom: 1.8rem;
+}
+.chrono-readout {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.chrono-actions { display: flex; gap: 0.5rem; }
+
+/* Sticky Price Summary Bar */
+.studio-summary {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+.price-label {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.price-amount {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  color: var(--champagne);
+}
+
+@media (max-width: 1024px) {
+  .studio-layout { grid-template-columns: 1fr; }
+  .studio-stage {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 520px;
+    padding: 4rem 1.2rem 5rem;
+    border-right: none;
+    border-bottom: 1px solid var(--border-sub);
+  }
+  .studio-controls { padding: 2rem 1.5rem 3.5rem; }
+}
+@media (max-width: 600px) {
+  .option-grid, .option-grid-3 { grid-template-columns: 1fr; }
+  .studio-summary { flex-direction: column; align-items: stretch; text-align: center; }
+}

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>50 Haute Horlogerie Editions — KRONOS ATELIER Genève</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/collections.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d4af37'><circle cx='12' cy='12' r='9'/><polyline points='12 6 12 12 16 14' stroke='%23000' stroke-width='1.5' fill='none'/></svg>">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="nav">
+    <a href="index.html" class="nav-brand">
+      <svg class="nav-logo" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="14" stroke="#d4af37" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="8" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="2 2"/>
+        <line x1="16" y1="4" x2="16" y2="11" stroke="#d4af37" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="16" y1="16" x2="21" y2="20" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-name">KRONOS</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Maison</a>
+      <a href="collections.html" class="nav-link active">Collections (50)</a>
+      <a href="configure.html" class="nav-link">Atelier</a>
+      <a href="about.html" class="nav-link">Heritage</a>
+    </nav>
+
+    <div class="nav-right">
+      <span id="geneva-clock" class="geneva-clock-pill">GENÈVE · --:--:--</span>
+      <button id="nav-sound-toggle" class="nav-sound-btn" aria-pressed="false" title="Toggle 4Hz Mechanical Tick">
+        <span>♪</span> <span class="sound-label">Sound</span>
+      </button>
+      <a href="configure.html" class="nav-cta">Bespoke Studio</a>
+      <button class="nav-mobile-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    </div>
+  </header>
+
+  <!-- HEADER & FILTERS -->
+  <section class="collections-hero">
+    <span class="section-tag">High Complication & Haute Joaillerie Catalogue</span>
+    <h1 class="section-title">50 Iconic Editions</h1>
+    <p class="collections-sub">
+      Explore 50 live-ticking timepieces across Astronomia Celestial Carousels, Bugatti W16 Engines, Epic X Skeletons, Billionaire Baguettes, and Working Casino Roulette Wheels — inspect any piece in 2D Macro or interactive 360° 3D.
+    </p>
+
+    <div style="max-width:440px; margin:0 auto 1.6rem;">
+      <input id="catalog-search" type="search" class="form-input" placeholder="Search 50 watches (e.g., Astronomia, Chiron, Baguette, Sapphire...)">
+    </div>
+
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" data-filter="all">All 50</button>
+      <button class="filter-btn" data-filter="astronomia">Astronomia (10)</button>
+      <button class="filter-btn" data-filter="bugatti">Bugatti Chiron (10)</button>
+      <button class="filter-btn" data-filter="epicx">Epic X (10)</button>
+      <button class="filter-btn" data-filter="billionaire">Billionaire (8)</button>
+      <button class="filter-btn" data-filter="casino">Casino Roulette (4)</button>
+      <button class="filter-btn" data-filter="fivetime">Five Time Zone (4)</button>
+      <button class="filter-btn" data-filter="tourbillon">Royal Tourbillon (4)</button>
+    </div>
+
+    <div id="catalog-count" style="margin-top:1rem; font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold);">
+      Showing 50 Timepieces
+    </div>
+  </section>
+
+  <!-- CATALOG GRID -->
+  <main class="catalog-section">
+    <div class="catalog-grid" id="catalog-grid"></div>
+  </main>
+
+  <!-- QUICK VIEW MODAL (2D + 3D 360°) -->
+  <div id="quick-view-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-card qv-card">
+      <button id="qv-close" class="modal-close" aria-label="Close">✕</button>
+
+      <div class="qv-stage">
+        <div class="view-mode-switch" role="tablist">
+          <button id="qv-mode-2d" class="mode-switch-btn active">2D Macro</button>
+          <button id="qv-mode-3d" class="mode-switch-btn">3D 360°</button>
+        </div>
+
+        <canvas id="qv-canvas" width="380" height="380"></canvas>
+        <div id="qv-3d-host" class="stage-3d-host hidden" style="height:380px; width:380px;"></div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem;">
+          <button id="qv-toggle-back" class="btn-sm btn-sm-outline">Caseback View</button>
+          <button id="qv-toggle-lume" class="btn-sm btn-sm-outline">Night Lume</button>
+          <button id="qv-toggle-exploded" class="btn-sm btn-sm-outline hidden">Exploded 3D</button>
+        </div>
+      </div>
+
+      <div>
+        <span id="qv-cat" class="section-tag" style="margin-bottom:0.4rem;">Astronomia</span>
+        <h2 id="qv-title" class="section-title" style="font-size:1.85rem; margin-bottom:0.4rem;">Astronomia Celestial</h2>
+        <p id="qv-ref" style="font-size:0.72rem; letter-spacing:0.16em; color:var(--gold); margin-bottom:1rem;">REF. JC-01</p>
+        <p id="qv-desc" style="font-size:0.84rem; color:var(--muted); line-height:1.75;"></p>
+
+        <div class="qv-specs-list">
+          <div class="qv-spec-item"><span>Case Diameter</span><strong id="qv-diam">47.0 mm</strong></div>
+          <div class="qv-spec-item"><span>Profile Thickness</span><strong id="qv-thick">17.2 mm</strong></div>
+          <div class="qv-spec-item"><span>Power Reserve</span><strong id="qv-res">72 Hours</strong></div>
+          <div class="qv-spec-item"><span>Water Resistance</span><strong id="qv-water">50 Meters</strong></div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+          <div>
+            <span class="price-label">Atelier Price</span>
+            <div id="qv-price" class="price-amount" style="font-size:1.4rem;">$223,500 USD</div>
+          </div>
+          <a id="qv-customize-link" href="configure.html" class="btn-gold">Customize →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="footer-logo">KRONOS</span>
+      <span class="footer-sub">HAUTE HORLOGERIE GENÈVE</span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Maison</a>
+      <a href="collections.html">Collections</a>
+      <a href="configure.html">Atelier</a>
+      <a href="about.html">Heritage</a>
+    </div>
+    <div class="footer-copy">© 2026 Kronos Atelier SA, Place du Lac, Genève. All rights reserved.</div>
+  </footer>
+
+  <script src="js/audio.js"></script>
+  <script src="js/watch-render-2d.js"></script>
+  <script src="js/watch-3d-viewer.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const catalog = window.KRONOS_CATALOG;
+      const grid = document.getElementById('catalog-grid');
+      const countEl = document.getElementById('catalog-count');
+      const searchEl = document.getElementById('catalog-search');
+      const cardInstances = [];
+      let activeFilter = 'all';
+      let activeSearch = '';
+
+      function renderCatalog() {
+        cardInstances.forEach((inst) => inst.destroy());
+        cardInstances.length = 0;
+        grid.innerHTML = '';
+
+        const items = catalog.presets.filter((p) => {
+          const matchCat = activeFilter === 'all' || p.category === activeFilter;
+          const q = activeSearch.trim().toLowerCase();
+          const matchQ = !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.categoryLabel.toLowerCase().includes(q) ||
+            p.ref.toLowerCase().includes(q) ||
+            p.metal.toLowerCase().includes(q) ||
+            p.bezel.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        countEl.textContent = `Showing ${items.length} of ${catalog.presets.length} Timepieces`;
+
+        items.forEach((item) => {
+          const price = catalog.formatPrice(catalog.calculatePrice(item));
+          const card = document.createElement('article');
+          card.className = 'watch-card';
+          card.id = item.id;
+          card.innerHTML = `
+            <div class="watch-card-stage">
+              <canvas width="300" height="300"></canvas>
+            </div>
+            <div class="watch-card-meta">
+              <span class="watch-card-cat">${item.ref} · ${item.categoryLabel}</span>
+              <h3 class="watch-card-title">${item.name}</h3>
+              <p class="watch-card-spec">${catalog.metals[item.metal].short} · ${catalog.bezels[item.bezel].short}</p>
+              <div class="watch-card-bottom">
+                <span class="watch-card-price">${price}</span>
+                <div class="watch-card-actions">
+                  <button class="btn-sm btn-sm-outline" data-inspect="${item.id}" data-open-mode="2d">2D</button>
+                  <button class="btn-sm btn-sm-outline" data-inspect="${item.id}" data-open-mode="3d">3D</button>
+                  <a href="configure.html?preset=${item.id}" class="btn-sm btn-sm-gold">Studio</a>
+                </div>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+
+          const canvas = card.querySelector('canvas');
+          const renderer = new WatchRenderer(canvas, {
+            size: 300,
+            complication: item.complication,
+            metal: item.metal,
+            bezel: item.bezel,
+            dial: item.dial,
+            handStyle: item.handStyle,
+            strap: item.strap,
+            accentColor: item.accentColor,
+            lume: item.lume,
+            interactive: false
+          });
+          cardInstances.push(renderer);
+        });
+
+        grid.querySelectorAll('[data-inspect]').forEach((btn) => {
+          btn.addEventListener('click', () => openQuickView(btn.dataset.inspect, btn.dataset.openMode || '2d'));
+        });
+      }
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          if (window.watchAudio) window.watchAudio.playChime(600, 0.2);
+          renderCatalog();
+        });
+      });
+
+      searchEl.addEventListener('input', (e) => {
+        activeSearch = e.target.value;
+        renderCatalog();
+      });
+
+      // Quick View Modal (2D Macro + 3D 360°)
+      const qvModal = document.getElementById('quick-view-modal');
+      const qvCanvas = document.getElementById('qv-canvas');
+      const qv3DHost = document.getElementById('qv-3d-host');
+      const btnMode2D = document.getElementById('qv-mode-2d');
+      const btnMode3D = document.getElementById('qv-mode-3d');
+      const btnBack = document.getElementById('qv-toggle-back');
+      const btnLume = document.getElementById('qv-toggle-lume');
+      const btnExploded = document.getElementById('qv-toggle-exploded');
+
+      let qvRenderer2D = null;
+      let qvViewer3D = null;
+      let qvCurrentItem = null;
+      let qvBack = false;
+      let qvLume = false;
+      let qvExploded = false;
+
+      function setQVMode(mode) {
+        const is3D = mode === '3d';
+        btnMode2D.classList.toggle('active', !is3D);
+        btnMode3D.classList.toggle('active', is3D);
+        btnExploded.classList.toggle('hidden', !is3D);
+
+        if (is3D) {
+          if (!window.Watch3DViewer?.isWebGLAvailable()) {
+            alert('WebGL is unavailable on this browser; showing 2D Macro view.');
+            return setQVMode('2d');
+          }
+          qvCanvas.classList.add('hidden');
+          qv3DHost.classList.remove('hidden');
+          if (qvRenderer2D) qvRenderer2D.stop();
+          if (qvViewer3D) { qvViewer3D.dispose(); qvViewer3D = null; }
+          qvViewer3D = new window.Watch3DViewer(qv3DHost, {
+            complication: qvCurrentItem.complication,
+            metal: qvCurrentItem.metal,
+            bezel: qvCurrentItem.bezel,
+            dial: qvCurrentItem.dial,
+            handStyle: qvCurrentItem.handStyle,
+            strap: qvCurrentItem.strap,
+            accentColor: qvCurrentItem.accentColor,
+            lume: qvCurrentItem.lume,
+            lumeOn: qvLume
+          });
+          if (qvBack) qvViewer3D.setView('caseback');
+          if (qvExploded) qvViewer3D.setCameraPreset('exploded');
+        } else {
+          if (qvViewer3D) { qvViewer3D.dispose(); qvViewer3D = null; }
+          qv3DHost.classList.add('hidden');
+          qvCanvas.classList.remove('hidden');
+          if (qvRenderer2D) qvRenderer2D.start();
+        }
+      }
+
+      function openQuickView(id, startMode = '2d') {
+        const item = catalog.presets.find((p) => p.id === id);
+        if (!item) return;
+        qvCurrentItem = item;
+        qvBack = false;
+        qvLume = false;
+        qvExploded = false;
+
+        document.getElementById('qv-cat').textContent = item.categoryLabel;
+        document.getElementById('qv-title').textContent = item.name;
+        document.getElementById('qv-ref').textContent = item.ref;
+        document.getElementById('qv-desc').textContent = item.desc;
+        document.getElementById('qv-diam').textContent = item.diameter;
+        document.getElementById('qv-thick').textContent = item.thickness;
+        document.getElementById('qv-res').textContent = item.reserve;
+        document.getElementById('qv-water').textContent = item.water;
+        document.getElementById('qv-price').textContent = catalog.formatPrice(catalog.calculatePrice(item));
+        document.getElementById('qv-customize-link').href = `configure.html?preset=${item.id}`;
+
+        if (qvRenderer2D) qvRenderer2D.destroy();
+        qvRenderer2D = new WatchRenderer(qvCanvas, {
+          size: 380,
+          complication: item.complication,
+          metal: item.metal,
+          bezel: item.bezel,
+          dial: item.dial,
+          handStyle: item.handStyle,
+          strap: item.strap,
+          accentColor: item.accentColor,
+          lume: item.lume
+        });
+
+        qvModal.classList.add('open');
+        setQVMode(startMode);
+        if (window.watchAudio) window.watchAudio.playChime(700, 0.25);
+      }
+
+      btnMode2D.addEventListener('click', () => setQVMode('2d'));
+      btnMode3D.addEventListener('click', () => setQVMode('3d'));
+
+      btnBack.addEventListener('click', () => {
+        qvBack = !qvBack;
+        if (qvRenderer2D) qvRenderer2D.setView(qvBack ? 'caseback' : 'front');
+        if (qvViewer3D) qvViewer3D.setView(qvBack ? 'caseback' : 'front');
+      });
+
+      btnLume.addEventListener('click', () => {
+        qvLume = !qvLume;
+        if (qvRenderer2D) qvRenderer2D.setLumeMode(qvLume);
+        if (qvViewer3D) qvViewer3D.setLumeMode(qvLume);
+      });
+
+      btnExploded.addEventListener('click', () => {
+        qvExploded = !qvExploded;
+        if (qvViewer3D) qvViewer3D.setCameraPreset(qvExploded ? 'exploded' : 'hero');
+      });
+
+      document.getElementById('qv-close').addEventListener('click', () => {
+        qvModal.classList.remove('open');
+        if (qvRenderer2D) qvRenderer2D.destroy();
+        if (qvViewer3D) { qvViewer3D.dispose(); qvViewer3D = null; }
+      });
+
+      renderCatalog();
+    });
+  </script>
+</body>
+</html>

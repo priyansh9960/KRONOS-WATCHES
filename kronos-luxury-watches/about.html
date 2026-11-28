@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heritage & Calibre K-01 — KRONOS ATELIER Genève</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d4af37'><circle cx='12' cy='12' r='9'/><polyline points='12 6 12 12 16 14' stroke='%23000' stroke-width='1.5' fill='none'/></svg>">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="nav">
+    <a href="index.html" class="nav-brand">
+      <svg class="nav-logo" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="14" stroke="#d4af37" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="8" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="2 2"/>
+        <line x1="16" y1="4" x2="16" y2="11" stroke="#d4af37" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="16" y1="16" x2="21" y2="20" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-name">KRONOS</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Maison</a>
+      <a href="collections.html" class="nav-link">Collections (50)</a>
+      <a href="configure.html" class="nav-link">Atelier</a>
+      <a href="about.html" class="nav-link active">Heritage</a>
+    </nav>
+
+    <div class="nav-right">
+      <span id="geneva-clock" class="geneva-clock-pill">GENÈVE · --:--:--</span>
+      <button id="nav-sound-toggle" class="nav-sound-btn" aria-pressed="false" title="Toggle 4Hz Mechanical Tick">
+        <span>♪</span> <span class="sound-label">Sound</span>
+      </button>
+      <a href="configure.html" class="nav-cta">Bespoke Studio</a>
+      <button class="nav-mobile-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    </div>
+  </header>
+
+  <!-- HERITAGE HERO -->
+  <section class="about-hero">
+    <span class="section-tag">Maison Fondée en 1887 · Genève</span>
+    <h1 class="section-title">The Architecture of Eternity</h1>
+    <p class="about-lead">
+      For nearly fourteen decades on the banks of Lake Geneva, Kronos Atelier has pursued one singular obsession: mechanical precision sculpted into enduring wearable art. Each Calibre K-01 comprises 188 hand-finished components requiring more than 320 hours of master assembly.
+    </p>
+  </section>
+
+  <!-- INTERACTIVE CALIBRE K-01 INSPECTOR -->
+  <section class="calibre-showcase" data-reveal>
+    <div class="calibre-stage">
+      <canvas id="calibre-canvas" width="460" height="460"></canvas>
+      <div class="calibre-stage-btns">
+        <button class="btn-sm btn-sm-outline active" data-cal-view="skeleton">Openworked Dial</button>
+        <button class="btn-sm btn-sm-outline" data-cal-view="tourbillon">Tourbillon Macro</button>
+        <button class="btn-sm btn-sm-outline" data-cal-view="caseback">22K Gold Rotor</button>
+      </div>
+    </div>
+
+    <div>
+      <span class="section-tag">Calibre K-01 Anatomy</span>
+      <h2 class="section-title" style="font-size:2.3rem;">188 Parts In Harmonic Motion</h2>
+      <p style="font-size:0.86rem; color:var(--muted); line-height:1.8;">
+        Click any complication below to inspect its living mechanical behavior in the viewport:
+      </p>
+
+      <div class="hotspot-list">
+        <div class="hotspot-item active" data-cal-focus="tourbillon">
+          <span class="hotspot-idx">01</span>
+          <div>
+            <h4>60-Second Flying Tourbillon</h4>
+            <p>Titanium 3-arm carriage completing one full revolution every 60 seconds, oscillating at 28,800 vibrations/hour (4 Hz) with a blued Breguet hairspring.</p>
+          </div>
+        </div>
+
+        <div class="hotspot-item" data-cal-focus="skeleton">
+          <span class="hotspot-idx">02</span>
+          <div>
+            <h4>Twin Barrels & Golden Gear Train</h4>
+            <p>Series-coupled mainspring barrels deliver constant torque across 72 hours, driving circular-perlage bridges and 33 synthetic ruby jewel bearings.</p>
+          </div>
+        </div>
+
+        <div class="hotspot-item" data-cal-focus="caseback">
+          <span class="hotspot-idx">03</span>
+          <div>
+            <h4>22K Gold Oscillating Rotor</h4>
+            <p>Openworked solid gold weight mounted on ceramic ball bearings over Côtes de Genève striped bridges, capturing kinetic energy from wrist motion.</p>
+          </div>
+        </div>
+
+        <div class="hotspot-item" data-cal-focus="bezel">
+          <span class="hotspot-idx">04</span>
+          <div>
+            <h4>Anglage & Satin Brushing</h4>
+            <p>Hand-beveled 45-degree specular chamfers paired with directional satin-brushed flanks and anti-reflective domed sapphire crystal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAISON TIMELINE -->
+  <section class="timeline-section" data-reveal>
+    <div style="text-align:center; max-width:620px; margin:0 auto;">
+      <span class="section-tag">Chronicle</span>
+      <h2 class="section-title">Milestones in Horology</h2>
+    </div>
+
+    <div class="timeline-grid">
+      <div class="timeline-card">
+        <div class="timeline-year">1887</div>
+        <h3>The Geneva Workshop</h3>
+        <p>Master horologist Henri Kronos opens his precision escapement atelier at Place du Lac, dedicating his craft to pocket chronometers.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-year">1924</div>
+        <h3>Observatory Prize</h3>
+        <p>Awarded First Class Chronometer Honors at the Geneva Observatory trials for temperature-compensated hairspring engineering.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-year">1972</div>
+        <h3>Octagonal Architecture</h3>
+        <p>Introduction of the signature 8-bolt octagonal bezel and integrated bracelet silhouette — merging sport resilience with haute dress refinement.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-year">2026</div>
+        <h3>Calibre K-01 Tourbillon</h3>
+        <p>Launch of the Bespoke Atelier platform allowing patrons to commission custom metallurgy, dials, and hand-engraved exhibition backs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="footer-logo">KRONOS</span>
+      <span class="footer-sub">HAUTE HORLOGERIE GENÈVE</span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Maison</a>
+      <a href="collections.html">Collections</a>
+      <a href="configure.html">Atelier</a>
+      <a href="about.html">Heritage</a>
+    </div>
+    <div class="footer-copy">© 2026 Kronos Atelier SA, Place du Lac, Genève. All rights reserved.</div>
+  </footer>
+
+  <script src="js/audio.js"></script>
+  <script src="js/watch-render-2d.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const calCanvas = document.getElementById('calibre-canvas');
+      const calWatch = new WatchRenderer(calCanvas, {
+        size: 460,
+        metal: 'roseGold',
+        bezel: 'octagonal',
+        dial: 'skeleton',
+        handStyle: 'dauphine',
+        strap: 'leather'
+      });
+
+      function focusMode(mode) {
+        document.querySelectorAll('[data-cal-view]').forEach((b) =>
+          b.classList.toggle('active', b.dataset.calView === mode)
+        );
+        if (mode === 'tourbillon') {
+          calWatch.setView('front');
+          calWatch.setDial('skeleton');
+          calWatch.setZoom(1.85, 0.34);
+        } else if (mode === 'caseback') {
+          calWatch.setZoom(1.0, 0);
+          calWatch.setView('caseback');
+        } else {
+          calWatch.setZoom(1.0, 0);
+          calWatch.setView('front');
+          calWatch.setDial('skeleton');
+        }
+        if (window.watchAudio) window.watchAudio.playChime(620, 0.2);
+      }
+
+      document.querySelectorAll('[data-cal-view]').forEach((btn) => {
+        btn.addEventListener('click', () => focusMode(btn.dataset.calView));
+      });
+
+      document.querySelectorAll('[data-cal-focus]').forEach((item) => {
+        item.addEventListener('click', () => {
+          document.querySelectorAll('[data-cal-focus]').forEach((x) => x.classList.remove('active'));
+          item.classList.add('active');
+          const key = item.dataset.calFocus;
+          if (key === 'tourbillon') focusMode('tourbillon');
+          else if (key === 'caseback') focusMode('caseback');
+          else focusMode('skeleton');
+        });
+      });
+
+      // Default macro view on load
+      focusMode('skeleton');
+    });
+  </script>
+</body>
+</html>

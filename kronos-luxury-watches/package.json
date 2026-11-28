@@ -1,0 +1,20 @@
+{
+  "name": "kronos-luxury-watches",
+  "version": "1.0.0",
+  "description": "Immersive 3D Luxury Watch Showcase & Bespoke Configurator",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python server.py",
+    "start": "python server.py",
+    "serve": "npx --yes serve ."
+  },
+  "keywords": [
+    "threejs",
+    "luxury-watch",
+    "webgl",
+    "3d-configurator"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

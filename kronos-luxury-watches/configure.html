@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Sur Mesure — KRONOS ATELIER Genève</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/configure.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d4af37'><circle cx='12' cy='12' r='9'/><polyline points='12 6 12 12 16 14' stroke='%23000' stroke-width='1.5' fill='none'/></svg>">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="nav">
+    <a href="index.html" class="nav-brand">
+      <svg class="nav-logo" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="14" stroke="#d4af37" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="8" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="2 2"/>
+        <line x1="16" y1="4" x2="16" y2="11" stroke="#d4af37" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="16" y1="16" x2="21" y2="20" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-name">KRONOS</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Maison</a>
+      <a href="collections.html" class="nav-link">Collections (50)</a>
+      <a href="configure.html" class="nav-link active">Atelier</a>
+      <a href="about.html" class="nav-link">Heritage</a>
+    </nav>
+
+    <div class="nav-right">
+      <span id="geneva-clock" class="geneva-clock-pill">GENÈVE · --:--:--</span>
+      <button id="nav-sound-toggle" class="nav-sound-btn" aria-pressed="false" title="Toggle 4Hz Mechanical Tick">
+        <span>♪</span> <span class="sound-label">Sound</span>
+      </button>
+      <a href="collections.html" class="nav-cta">View 50 Watches</a>
+      <button class="nav-mobile-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    </div>
+  </header>
+
+  <!-- BESPOKE STUDIO SPLIT LAYOUT -->
+  <main class="studio-layout">
+
+    <!-- LEFT STICKY VIEWER STAGE -->
+    <section class="studio-stage" id="studio-stage">
+      <div class="stage-header-bar">
+        <div>
+          <span id="stage-ref-badge" class="stage-ref-badge">ASTRONOMIA CELESTIAL</span>
+          <div id="stage-mode-hint" style="font-size:0.60rem; color:var(--muted); letter-spacing:0.15em; text-transform:uppercase; margin-top:0.2rem;">Live 28,800 vph Escapement · Macro View</div>
+        </div>
+        <div class="view-mode-switch" role="tablist" aria-label="Viewer Dimension">
+          <button class="mode-switch-btn active" data-stage-mode="2d">2D Macro</button>
+          <button class="mode-switch-btn" data-stage-mode="3d">3D 360°</button>
+        </div>
+      </div>
+
+      <!-- 2D Photorealistic View -->
+      <div class="watch-flip-wrapper" id="watch-flip-wrapper">
+        <div class="watch-flip-inner" id="watch-flip-inner">
+          <canvas id="studio-watch-canvas" width="540" height="540"></canvas>
+        </div>
+      </div>
+
+      <!-- 3D Interactive Orbit View -->
+      <div class="studio-3d-wrapper hidden" id="studio-3d-wrapper">
+        <div id="loading-3d-badge" class="loading-3d-badge hidden">
+          <div class="loading-spinner"></div>
+          <span>Preparing 3D Calibre...</span>
+        </div>
+        <div id="studio-3d-host" class="stage-3d-host"></div>
+      </div>
+
+      <!-- 3D Camera Presets Bar -->
+      <div id="stage-3d-presets" class="stage-3d-presets hidden">
+        <button class="preset-3d-btn active" data-cam-preset="hero">3/4 Hero</button>
+        <button class="preset-3d-btn" data-cam-preset="front">Front</button>
+        <button class="preset-3d-btn" data-cam-preset="profile">Profile</button>
+        <button class="preset-3d-btn" data-cam-preset="tourbillon">Tourbillon</button>
+        <button class="preset-3d-btn" data-cam-preset="caseback">Caseback</button>
+        <button class="preset-3d-btn" data-cam-preset="exploded">Exploded 3D</button>
+        <button class="preset-3d-btn" id="btn-3d-zoom-in" title="Zoom In">+</button>
+        <button class="preset-3d-btn" id="btn-3d-zoom-out" title="Zoom Out">−</button>
+      </div>
+
+      <div class="stage-toolbar">
+        <button id="btn-flip-view" class="tool-btn">Caseback Rotor</button>
+        <button id="btn-macro-zoom" class="tool-btn">Tourbillon Macro</button>
+        <button id="btn-night-lume" class="tool-btn">Night Lume</button>
+      </div>
+    </section>
+
+    <!-- RIGHT CONFIGURATION PANEL -->
+    <section class="studio-controls">
+      <div class="studio-title-block">
+        <span class="section-tag" style="margin-bottom:0.4rem;">Atelier Sur Mesure</span>
+        <h1>Bespoke Timepiece Studio</h1>
+        <p>Load an iconic Jacob & Co.-inspired complication or customize every material in 2D Macro & 3D 360°.</p>
+      </div>
+
+      <!-- Quick Base Reference -->
+      <div class="control-block">
+        <div class="control-label">
+          <span>Signature Editions</span>
+          <a href="collections.html" style="color:var(--gold); font-size:0.62rem;">Browse All 50 →</a>
+        </div>
+        <div class="swatch-list">
+          <button class="swatch-pill" data-preset-load="astro-01"><span class="swatch-dot" style="background:#1966b8;"></span>Astronomia</button>
+          <button class="swatch-pill" data-preset-load="bugatti-11"><span class="swatch-dot" style="background:#2563eb;"></span>Bugatti W16</button>
+          <button class="swatch-pill" data-preset-load="epicx-21"><span class="swatch-dot" style="background:#e02430;"></span>Epic X</button>
+          <button class="swatch-pill" data-preset-load="cas-39"><span class="swatch-dot" style="background:#b80c24;"></span>Casino Roulette</button>
+          <button class="swatch-pill" data-preset-load="bill-31"><span class="swatch-dot" style="background:#e4ebf2;"></span>Billionaire</button>
+          <button class="swatch-pill" data-preset-load="roy-48"><span class="swatch-dot" style="background:#d4956a;"></span>Royal Tourbillon</button>
+        </div>
+      </div>
+
+      <!-- 0. Complication Architecture -->
+      <div class="control-block">
+        <div class="control-label">
+          <span>01 · Horological Complication</span>
+          <span class="control-selected-name" id="label-complication">Astronomia Celestial</span>
+        </div>
+        <div class="option-grid">
+          <button class="opt-btn active" data-complication="astronomia"><span class="opt-name">Astronomia Carousel</span><span class="opt-sub">4-Arm Celestial & Gem</span></button>
+          <button class="opt-btn" data-complication="bugatti"><span class="opt-name">Bugatti W16 Engine</span><span class="opt-sub">Animated Pistons</span></button>
+          <button class="opt-btn" data-complication="epicx"><span class="opt-name">Epic X Skeleton</span><span class="opt-sub">Architectural X-Bridge</span></button>
+          <button class="opt-btn" data-complication="casino"><span class="opt-name">Casino Roulette</span><span class="opt-sub">37-Pocket Wheel</span></button>
+          <button class="opt-btn" data-complication="billionaire"><span class="opt-name">Billionaire Joaillerie</span><span class="opt-sub">Full Baguette Set</span></button>
+          <button class="opt-btn" data-complication="fivetime"><span class="opt-name">Five Time Zone</span><span class="opt-sub">5 World Clocks</span></button>
+          <button class="opt-btn" data-complication="tourbillon"><span class="opt-name">Flying Tourbillon</span><span class="opt-sub">Calibre K-01 Classic</span></button>
+        </div>
+      </div>
+
+      <!-- 2. Case Metallurgy -->
+      <div class="control-block">
+        <div class="control-label">
+          <span>02 · Case Metallurgy & Sapphire</span>
+          <span class="control-selected-name" id="label-metal">18K Imperial Rose Gold</span>
+        </div>
+        <div class="option-grid">
+          <button class="opt-btn active" data-metal="roseGold"><span class="opt-name">18K Rose Gold</span><span class="opt-sub">+$12,000 USD</span></button>
+          <button class="opt-btn" data-metal="yellowGold"><span class="opt-name">18K Yellow Gold</span><span class="opt-sub">+$11,500 USD</span></button>
+          <button class="opt-btn" data-metal="titanium"><span class="opt-name">Grade 5 Titanium</span><span class="opt-sub">Included</span></button>
+          <button class="opt-btn" data-metal="forgedCarbon"><span class="opt-name">Forged Carbon</span><span class="opt-sub">+$16,500 USD</span></button>
+          <button class="opt-btn" data-metal="blackDLC"><span class="opt-name">Black DLC Titanium</span><span class="opt-sub">+$6,500 USD</span></button>
+          <button class="opt-btn" data-metal="platinum"><span class="opt-name">Platinum 950 Ice</span><span class="opt-sub">+$28,000 USD</span></button>
+          <button class="opt-btn" data-metal="sapphireClear"><span class="opt-name">Clear Sapphire Case</span><span class="opt-sub">+$95,000 USD</span></button>
+          <button class="opt-btn" data-metal="emeraldSapphire"><span class="opt-name">Emerald Sapphire</span><span class="opt-sub">+$115,000 USD</span></button>
+        </div>
+      </div>
+
+      <!-- 3. Bezel & Haute Joaillerie -->
+      <div class="control-block">
+        <div class="control-label">
+          <span>03 · Bezel & Baguette Gems</span>
+          <span class="control-selected-name" id="label-bezel">Smooth Classic</span>
+        </div>
+        <div class="option-grid">
+          <button class="opt-btn active" data-bezel="octagonal"><span class="opt-name">Royal Octagonal</span><span class="opt-sub">8 Hex Bolts</span></button>
+          <button class="opt-btn" data-bezel="smooth"><span class="opt-name">Mirror Classic</span><span class="opt-sub">+$600 USD</span></button>
+          <button class="opt-btn" data-bezel="fluted"><span class="opt-name">Fluted Geneva</span><span class="opt-sub">+$1,800 USD</span></button>
+          <button class="opt-btn" data-bezel="tachymeter"><span class="opt-name">Ceramic Tachymeter</span><span class="opt-sub">+$2,400 USD</span></button>
+          <button class="opt-btn" data-bezel="baguetteDiamond"><span class="opt-name">Baguette Diamond</span><span class="opt-sub">+$48,000 USD</span></button>
+          <button class="opt-btn" data-bezel="baguetteRainbow"><span class="opt-name">Rainbow Baguette</span><span class="opt-sub">+$62,000 USD</span></button>
+          <button class="opt-btn" data-bezel="baguetteRuby"><span class="opt-name">Baguette Ruby</span><span class="opt-sub">+$54,000 USD</span></button>
+          <button class="opt-btn" data-bezel="baguetteEmerald"><span class="opt-name">Baguette Emerald</span><span class="opt-sub">+$58,000 USD</span></button>
+        </div>
+      </div>
+
+      <!-- 4. Dial Finish -->
+      <div class="control-block">
+        <div class="control-label">
+          <span>04 · Dial Finish</span>
+          <span class="control-selected-name" id="label-dial">Midnight Aventurine</span>
+        </div>
+        <div class="swatch-list">
+          <button class="swatch-pill active" data-dial="black"><span class="swatch-dot" style="background:#16181d;"></span>Obsidian</button>
+          <button class="swatch-pill" data-dial="aventurine"><span class="swatch-dot" style="background:#0a1633;"></span>Aventurine</button>
+          <button class="swatch-pill" data-dial="navy"><span class="swatch-dot" style="background:#132d52;"></span>Royal Navy</button>
+          <button class="swatch-pill" data-dial="emerald"><span class="swatch-dot" style="background:#0f3d28;"></span>Emerald</button>
+          <button class="swatch-pill" data-dial="crimson"><span class="swatch-dot" style="background:#5c0d1b;"></span>Ruby Crimson</button>
+          <button class="swatch-pill" data-dial="silver"><span class="swatch-dot" style="background:#d8dfe8;"></span>Ice Silver</button>
+          <button class="swatch-pill" data-dial="champagne"><span class="swatch-dot" style="background:#8a6b2e;"></span>Champagne</button>
+          <button class="swatch-pill" data-dial="skeleton"><span class="swatch-dot" style="background:linear-gradient(135deg,#252932,#d4af37);"></span>Skeleton</button>
+        </div>
+      </div>
+
+      <!-- 5. Hand Silhouette -->
+      <div class="control-block">
+        <div class="control-label">
+          <span>05 · Hand Silhouette</span>
+          <span class="control-selected-name" id="label-hand">Faceted Dauphine</span>
+        </div>
+        <div class="option-grid option-grid-3">
+          <button class="opt-btn active" data-hand="dauphine"><span class="opt-name">Dauphine</span><span class="opt-sub">Two-Facet</span></button>
+          <button class="opt-btn" data-hand="sword"><span class="opt-name">Sport Sword</span><span class="opt-sub">+$400 USD</span></button>
+          <button class="opt-btn" data-hand="feuille"><span class="opt-name">Feuille Leaf</span><span class="opt-sub">+$650 USD</span></button>
+        </div>
+      </div>
+
+      <!-- 6. Strap & Bracelet -->
+      <div class="control-block">
+        <div class="control-label">
+          <span>06 · Strap & Bracelet</span>
+          <span class="control-selected-name" id="label-strap">Cognac Alligator</span>
+        </div>
+        <div class="swatch-list">
+          <button class="swatch-pill active" data-strap="leather"><span class="swatch-dot" style="background:#5c2c16;"></span>Cognac</button>
+          <button class="swatch-pill" data-strap="black"><span class="swatch-dot" style="background:#15171c;"></span>Noir</button>
+          <button class="swatch-pill" data-strap="blue"><span class="swatch-dot" style="background:#132a52;"></span>Navy</button>
+          <button class="swatch-pill" data-strap="green"><span class="swatch-dot" style="background:#0d3b25;"></span>Emerald</button>
+          <button class="swatch-pill" data-strap="red"><span class="swatch-dot" style="background:#630b1a;"></span>Crimson</button>
+          <button class="swatch-pill" data-strap="bracelet"><span class="swatch-dot" style="background:linear-gradient(135deg,#bcc6d2,#525b66);"></span>Metal Link</button>
+          <button class="swatch-pill" data-strap="rubber"><span class="swatch-dot" style="background:#1f2229;"></span>FKM Sport</button>
+          <button class="swatch-pill" data-strap="orange"><span class="swatch-dot" style="background:#d95114;"></span>Racing Orange</button>
+        </div>
+      </div>
+
+      <!-- 7. Super-LumiNova -->
+      <div class="control-block">
+        <div class="control-label">
+          <span>07 · Super-LumiNova Phosphor</span>
+        </div>
+        <div class="swatch-list">
+          <button class="swatch-pill active" data-lume="#00f3c8"><span class="swatch-dot" style="background:#00f3c8;"></span>Electric Cyan</button>
+          <button class="swatch-pill" data-lume="#39ff14"><span class="swatch-dot" style="background:#39ff14;"></span>Swiss Emerald</button>
+          <button class="swatch-pill" data-lume="#ffaa00"><span class="swatch-dot" style="background:#ffaa00;"></span>Vintage Amber</button>
+          <button class="swatch-pill" data-lume="#e0f2fe"><span class="swatch-dot" style="background:#e0f2fe;"></span>Glacier White</button>
+        </div>
+      </div>
+
+      <!-- Chronograph Stop-Watch -->
+      <div class="chrono-panel">
+        <div>
+          <span class="price-label">Live Chronograph Complication</span>
+          <div id="chrono-display" class="chrono-readout">00:00.00</div>
+        </div>
+        <div class="chrono-actions">
+          <button id="chrono-start" class="btn-sm btn-sm-outline">START</button>
+          <button id="chrono-reset" class="btn-sm btn-sm-outline">RESET</button>
+        </div>
+      </div>
+
+      <!-- Engraving -->
+      <div class="control-block">
+        <label class="control-label" for="engraving-input">
+          <span>08 · Caseback Engraving (Preview in Caseback View)</span>
+        </label>
+        <input type="text" id="engraving-input" class="form-input" maxlength="24" value="KRONOS • NO. 089" placeholder="Enter custom inscription...">
+        <div style="font-size:0.7rem; color:var(--gold); margin-top:0.45rem; letter-spacing:0.12em;">
+          ENGRAVING PREVIEW: <span id="engraving-preview">KRONOS • NO. 089</span>
+        </div>
+      </div>
+
+      <div class="studio-summary">
+        <div>
+          <span class="price-label">Bespoke Atelier Estimate</span>
+          <div id="studio-price-display" class="price-amount">$243,650 USD</div>
+        </div>
+        <button id="btn-open-allocation" class="btn-gold">Request Allocation</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BESPOKE ALLOCATION MODAL -->
+  <div id="allocation-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="close-allocation-modal" class="modal-close" aria-label="Close">✕</button>
+      <form id="allocation-form">
+        <span class="section-tag" style="margin-bottom:0.35rem;">Atelier Privé Genève</span>
+        <h2 class="section-title" style="font-size:1.85rem; margin-bottom:0.4rem;">Reserve Your Allocation</h2>
+        <p style="font-size:0.76rem; color:var(--muted); margin-bottom:1.25rem;">
+          Allocation Serial: <strong id="modal-serial" style="color:var(--gold);">KRN-2026-089</strong><br>
+          <span id="modal-spec-summary">Astronomia Celestial · 18K Imperial Rose Gold</span>
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="client-name">Full Name / Patron Title</label>
+          <input id="client-name" type="text" class="form-input" placeholder="Monsieur / Madame..." required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="client-email">Confidential Email</label>
+          <input id="client-email" type="email" class="form-input" placeholder="patron@domain.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="client-city">Private Salon or Courier Destination</label>
+          <input id="client-city" type="text" class="form-input" placeholder="Geneva, Zurich, London, New York, Tokyo..." required>
+        </div>
+        <div style="margin:1.25rem 0; padding:1rem; background:rgba(212,175,55,0.06); border:1px dashed var(--border);">
+          <span class="price-label">Commission Total</span>
+          <div id="modal-price-display" class="price-amount" style="font-size:1.35rem;">$243,650 USD</div>
+          <p style="font-size:0.68rem; color:var(--muted); margin-top:0.25rem;">Includes armored delivery, Geneva Seal certificate & 10-year service warranty.</p>
+        </div>
+        <button type="submit" class="btn-gold" style="width:100%;">Confirm Bespoke Dossier</button>
+      </form>
+      <div id="allocation-success" class="hidden" style="text-align:center; padding:1.5rem 0;">
+        <div style="font-size:2.4rem; color:var(--gold); margin-bottom:0.75rem;">✦</div>
+        <h2 class="section-title" style="font-size:1.75rem;">Allocation Registered</h2>
+        <p style="font-size:0.86rem; color:var(--muted); line-height:1.75; margin-bottom:1.6rem;">
+          Your bespoke dossier has been transmitted to our Master Horologists at Place du Lac, Genève.
+        </p>
+        <button class="btn-ghost" onclick="document.getElementById('close-allocation-modal').click()">Return to Studio</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/watch-render-2d.js"></script>
+  <script src="js/watch-3d-viewer.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/configure-page.js"></script>
+</body>
+</html>
