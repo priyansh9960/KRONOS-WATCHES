@@ -1,0 +1,174 @@
+/* ==========================================================================
+   KRONOS ATELIER — Collections Catalog Page Styles
+   ========================================================================== */
+
+.collections-hero {
+  padding: 9rem 5rem 3.5rem;
+  text-align: center;
+  background: radial-gradient(circle at 50% 0%, rgba(212,175,55,0.09) 0%, var(--dark) 70%);
+  border-bottom: 1px solid var(--border-sub);
+}
+.collections-sub {
+  max-width: 580px;
+  margin: 0 auto 2.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.filter-btn {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border-sub);
+  color: var(--muted);
+  padding: 0.62rem 1.35rem;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--fast);
+}
+.filter-btn:hover {
+  border-color: var(--gold);
+  color: var(--white);
+}
+.filter-btn.active {
+  background: rgba(212,175,55,0.14);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Catalog Grid */
+.catalog-section {
+  padding: 4.5rem 5rem 7rem;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.2rem;
+}
+.watch-card {
+  background: linear-gradient(170deg, var(--dark-2), var(--black));
+  border: 1px solid var(--border-sub);
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--med), border-color var(--med), box-shadow var(--med);
+}
+.watch-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+}
+.watch-card-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 0 1.25rem;
+  background: radial-gradient(circle, rgba(212,175,55,0.06) 0%, transparent 70%);
+}
+.watch-card-stage canvas {
+  max-width: 100%;
+  height: auto !important;
+  transition: transform var(--med);
+}
+.watch-card:hover .watch-card-stage canvas {
+  transform: scale(1.04);
+}
+.watch-card-meta {
+  border-top: 1px solid var(--border-sub);
+  padding-top: 1.25rem;
+}
+.watch-card-cat {
+  font-size: 0.58rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.watch-card-title {
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  color: var(--white);
+  margin: 0.35rem 0;
+}
+.watch-card-spec {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.watch-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-sub);
+}
+.watch-card-price {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--champagne);
+}
+.watch-card-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Quick View Modal Layout */
+.qv-card {
+  max-width: 860px !important;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2.2rem;
+  align-items: center;
+}
+.qv-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  background: radial-gradient(circle, rgba(212,175,55,0.08), transparent 72%);
+  padding: 1rem;
+}
+.qv-specs-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin: 1.4rem 0;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--border-sub);
+  border-bottom: 1px solid var(--border-sub);
+}
+.qv-spec-item span {
+  display: block;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.qv-spec-item strong {
+  font-size: 0.82rem;
+  color: var(--white);
+  font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+  .collections-hero { padding: 7.5rem 2rem 3rem; }
+  .catalog-section { padding: 3.5rem 2rem 5rem; }
+  .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .catalog-grid { grid-template-columns: 1fr; }
+  .qv-card { grid-template-columns: 1fr; }
+}

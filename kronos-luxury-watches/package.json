@@ -1,20 +1,23 @@
 {
   "name": "kronos-luxury-watches",
-  "version": "1.0.0",
-  "description": "Immersive 3D Luxury Watch Showcase & Bespoke Configurator",
-  "main": "index.html",
+  "version": "2.0.0",
+  "description": "Kronos Atelier Genève — React 2D Macro & 3D 360° Luxury Watch Showcase & Bespoke Studio",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "python server.py",
-    "start": "python server.py",
-    "serve": "npx --yes serve ."
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
-  "keywords": [
-    "threejs",
-    "luxury-watch",
-    "webgl",
-    "3d-configurator"
-  ],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs"
+  "dependencies": {
+    "canvas-confetti": "^1.9.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "three": "^0.152.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
 }
